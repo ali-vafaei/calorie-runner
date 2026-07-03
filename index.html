@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#7dd3fc" />
+    <title>Calorie Runner v6.10.0</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="float-layer" aria-hidden="true"></div>
+      <div id="screen-fx" aria-hidden="true"></div>
+
+      <section id="hud" aria-live="polite">
+        <div class="top-bar game-hud-card">
+          <button id="pause-button" class="icon-button hidden" type="button" aria-label="توقف بازی">⏸</button>
+          <div class="hud-strip">
+            <div class="hud-pill score-card">
+              <span class="label">امتیاز</span>
+              <strong id="score-value">0</strong>
+            </div>
+            <div class="hud-pill primary calorie-card">
+              <span class="label">کالری</span>
+              <strong><span id="calorie-value">220</span>/<span id="calorie-limit">650</span></strong>
+            </div>
+            <div class="hud-pill best-card">
+              <span class="label">رکورد</span>
+              <strong id="best-value">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="meter-panel" aria-label="وضعیت بدن">
+          <div class="meter-line calorie-line">
+            <div class="meter-caption"><span>🔥 کالری</span><b>رنج سالم را نگه دار</b></div>
+            <div class="calorie-shell" aria-label="نوار کالری">
+              <div id="calorie-fill"></div>
+            </div>
+          </div>
+          <div class="meter-line energy-line">
+            <div class="meter-caption"><span>⚡ انرژی</span><b>کم شود بیهوش می‌شوی</b></div>
+            <div class="energy-shell" aria-label="نوار انرژی">
+              <div id="energy-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="body-speed-row status-chips">
+          <span id="weight-value">نرمال</span>
+          <span id="energy-value">انرژی: 70</span>
+          <span id="combo-value">ضریب: 1x</span>
+          <span id="speed-value">سرعت: 1x</span>
+          <span id="power-value">آیتم: -</span>
+          <span id="challenge-value">چالش: 0/60</span>
+        </div>
+
+        <div class="status-row">
+          <span id="asset-status">مدل: کاراکتر ساده</span>
+          <span id="animation-status">انیمیشن: شبیه‌سازی</span>
+          <span id="model-status">مدل: چرخش 0° | مقیاس 0.62x</span>
+        </div>
+
+        <div id="mobile-controls" aria-label="کنترل بازی">
+          <button id="left-button" class="control-button side" type="button" aria-label="حرکت به چپ">‹</button>
+          <button id="jump-button" class="control-button jump" type="button" aria-label="پرش"><span>پرش</span></button>
+          <button id="right-button" class="control-button side" type="button" aria-label="حرکت به راست">›</button>
+        </div>
+      </section>
+
+      <section id="start-screen" class="overlay-panel">
+        <div class="modal start-modal product-modal">
+          <div class="brand-badge">
+            <span class="brand-mark">🏃‍♂️</span>
+            <span class="brand-text">Calorie Runner</span>
+          </div>
+          <h1>تو رنج سالم بمون!</h1>
+          <p class="muted">نه خیلی بخور، نه خیلی گرسنه بمون. کالری و انرژی رو مدیریت کن تا سریع‌تر و سبک‌تر بدوی.</p>
+          <div class="start-stats">
+            <span>🍎 سالم = کنترل کالری</span>
+            <span>🍔 ناسالم = انرژی + خطر</span>
+            <span>⚡ انرژی صفر = بیهوشی</span>
+          </div>
+          <div class="mini-guide">
+            <span>سوایپ چپ/راست برای تغییر مسیر</span>
+            <span>سوایپ بالا یا دکمه پرش برای رد کردن مانع</span>
+            <span>۶۰ ثانیه در رنج سالم بمان تا جایزه بگیری</span>
+          </div>
+          <button id="start-button" class="main-action" type="button">شروع بازی</button>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="overlay-panel hidden">
+        <div class="modal pause-modal product-modal">
+          <div class="brand-badge small"><span>⏸</span><span>توقف</span></div>
+          <h1>بازی متوقف شد</h1>
+          <p class="muted">آماده‌ای ادامه بدی؟</p>
+          <button id="resume-button" class="main-action" type="button">ادامه</button>
+          <button id="pause-restart-button" class="secondary-action" type="button">شروع دوباره</button>
+        </div>
+      </section>
+
+      <section id="game-over" class="overlay-panel hidden">
+        <div class="modal gameover-modal product-modal">
+          <div class="brand-badge danger"><span>💥</span><span>پایان بازی</span></div>
+          <h1>باختی!</h1>
+          <div class="result-card">
+            <p id="final-score">امتیاز: 0</p>
+            <p id="final-best" class="muted">رکورد: 0</p>
+          </div>
+          <p class="muted" id="final-reason">کالری از حد مجاز رد شد.</p>
+          <button id="restart-button" class="main-action" type="button">دوباره بازی کن</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
